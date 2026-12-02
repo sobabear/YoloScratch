@@ -1,0 +1,42 @@
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Data, checkpoints, experiment artifacts (never commit datasets or large weights)
+data/*
+!data/.gitkeep
+checkpoints/*
+!checkpoints/.gitkeep
+experiments/runs/
+runs/
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+
+# Core ML artifacts: ignored by default.
+# The final small deployable model may be added deliberately with `git add -f`.
+*.mlpackage/
+*.mlmodel
+*.mlmodelc/
+
+# iOS / Xcode
+ios/**/xcuserdata/
+ios/**/DerivedData/
+ios/**/build/
+*.xcuserstate
+
+# Secrets
+.env
+.env.*
+credentials*.json
