@@ -13,7 +13,7 @@ Format: Decision · Alternatives · Hypothesis · Reasoning · Evidence · Known
 - **Status:** Decided 2026-12-02.
 
 ## D-002 — Python / PyTorch / Core ML Tools version pin
-- **Decision (PROPOSED, awaiting user approval; verify on Day 2):** Python 3.12 (Homebrew arm64) + `torch` 2.7.x + `coremltools` 9.0, managed with `uv` and a lockfile.
+- **Decision:** The user approved Python 3.12 (Homebrew arm64) with `torch==2.7.1` for Day 2, managed with `uv` and a lockfile. `coremltools==9.0` remains the candidate for the Day 10 conversion check.
 - **Alternatives:**
   - A) Latest torch 2.15.0 + coremltools 9.0 — newest, but outside the only torch version coremltools 9.0 documents (2.7); community reports of conversion failures on newer torch.
   - B) System default Python 3.14 — newest, but coremltools wheel coverage not confirmed for it; unnecessary risk.
@@ -21,10 +21,10 @@ Format: Decision · Alternatives · Hypothesis · Reasoning · Evidence · Known
 - **Evidence (facts):**
   - PyPI (checked 2026-12-02): torch latest 2.15.0 (cp311-cp314 macOS arm64 wheels); coremltools latest 9.0 (2025-11-10; a 9.1.dev1 pre-release exists); torch 2.7.0/2.7.1 and torchvision 0.22.x have cp312 macOS arm64 wheels; numpy 2.5.5 requires Python >=3.12; coremltools 9.0 has cp312 wheel.
   - Web search of official-release-notes mirrors: coremltools 9.0 lists "Support for PyTorch 2.7"; no official tested-range matrix found. Community reports: some conversions work on torch 2.11, others fail.
-  - **Not verified:** that torch 2.7.x MPS fwd/bwd works on this machine (Day 2), and that our final architecture converts (see validation plan).
-- **Validation plan:** Day 2: install + MPS fwd/bwd check. Day 10: convert the *untrained* architecture to Core ML (~15 min) to catch unsupported ops early, not on Day 22.
+  - Day 2: Python 3.12.13 and PyTorch 2.7.1 installed successfully. MPS was built and available. A float32 tensor forward/backward smoke check passed with the expected loss and gradient on this machine.
+- **Validation plan:** Day 2: benchmark CNN forward/backward on CPU and MPS. Day 10: convert the *untrained* architecture to Core ML (~15 min) to catch unsupported ops early, not on Day 22.
 - **Limitations:** Pin may lag on MPS op coverage/perf; reassess if Day 2 benchmarks show problems.
-- **Status:** Proposed.
+- **Status:** Python and PyTorch pins approved and installed on 2026-12-02. Core ML conversion validation pending.
 
 ## D-003 — Defer `pyproject.toml` and code directories
 - **Decision:** Create only docs/config files now. `pyproject.toml`, `src/`, `tests/`, etc. are created when first needed (Day 2 onward).

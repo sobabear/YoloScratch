@@ -15,6 +15,14 @@ Entries are added only for concepts the user has actually worked through. Englis
 - **Why no person crop:** single-stage model sees the whole frame and finds all people; top-down needs a detector to produce crops first.
 - **Letterbox:** resize with the same scale on both axes and pad the remainder; avoids aspect-ratio distortion.
 
+### Day 2 — Batch size and MPS
+
+- A batch is the group of examples passed to the model in one forward pass. Batch size is the number of examples in that group. The first dimension of the benchmark's `(8, 3, 320, 320)` tensor is the batch size.
+- MPS stands for Metal Performance Shaders. PyTorch uses the `mps` device to run operations on an Apple GPU. Both the model and its input tensor were placed on the selected device in the benchmark.
+- Each timed run processed a batch of eight images 20 times. Throughput was `160 / elapsed_seconds` images per second. The median MPS result was 5.42 times the median CPU result for this model and input shape.
+- Warmup runs execute the same computation before the timed portion so the first-run setup is outside the measured window. This script performs five warmup runs.
+- On MPS, Python can continue after submitting work while the GPU is still computing. The first `torch.mps.synchronize()` waits for warmup before the timer starts. The second waits for the timed computation before the script reads elapsed time.
+
 ## Important formulas
 - Conv output size (per axis): `floor((in + 2*pad - kernel) / stride) + 1`. Example: `(320 + 2 - 3) / 2 = 159.5 -> 159 -> +1 = 160`.
 - Conv2d args: `Conv2d(in_channels, out_channels, kernel_size, stride, padding)`; weight shape `(out, in, k, k)`.
