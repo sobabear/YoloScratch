@@ -24,6 +24,9 @@ runs/
 *.npy
 *.npz
 
+# Local blog drafts
+/blog/
+
 # Core ML artifacts: ignored by default.
 # The final small deployable model may be added deliberately with `git add -f`.
 *.mlpackage/
